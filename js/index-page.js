@@ -78,3 +78,31 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 300);
     }
 });
+
+// CatTV 风格：注入深色海报墙样式与底部导航（不改搜索排序/黄色过滤）
+(function () {
+    if (document.querySelector('link[href*="cattv.css"]')) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'css/cattv.css?v=20261229cat';
+    document.head.appendChild(link);
+    var nav = document.createElement('nav');
+    nav.className = 'cat-bottom-nav';
+    nav.setAttribute('aria-label', '底部导航');
+    nav.innerHTML =
+        '<button type="button" class="is-active" data-cat="home"><span>⌂</span>首页</button>' +
+        '<button type="button" data-cat="search"><span>⌕</span>搜索</button>' +
+        '<button type="button" data-cat="history"><span>◷</span>历史</button>' +
+        '<button type="button" data-cat="settings"><span>⚙</span>设置</button>';
+    nav.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        nav.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        var act = btn.getAttribute('data-cat');
+        if (act === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (act === 'search') { window.scrollTo({ top: 0, behavior: 'smooth' }); var i = document.getElementById('searchInput'); if (i) i.focus(); }
+        if (act === 'history' && typeof toggleHistory === 'function') toggleHistory(e);
+        if (act === 'settings' && typeof toggleSettings === 'function') toggleSettings(e);
+    });
+    document.body.appendChild(nav);
+})();
