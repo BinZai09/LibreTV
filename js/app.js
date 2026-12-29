@@ -1,4 +1,4 @@
-// 全局变量
+localStorage.setItem('yellowFilterEnabled', 'true'); // 黄色过滤强制开启，无开关不可关闭
 let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["bfzy","ruyi","qiqi"]'); selectedAPIs = selectedAPIs.filter(k => (typeof API_SITES !== 'undefined' && API_SITES[k] && !API_SITES[k].adult)); if (!selectedAPIs.length) { selectedAPIs = ['qiqi']; localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs)); }
 let customAPIs = JSON.parse(localStorage.getItem('customAPIs') || '[]'); // 存储自定义API列表
 
@@ -8,7 +8,7 @@ let currentEpisodeIndex = 0;
 let currentEpisodes = [];
 // 添加当前视频的标题
 let currentVideoTitle = '';
-// 全局变量用于倒序状态
+localStorage.setItem('yellowFilterEnabled', 'true'); // 黄色过滤强制开启，无开关不可关闭用于倒序状态
 let episodesReversed = false;
 
 // 页面初始化
@@ -43,9 +43,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // 设置黄色内容过滤器开关初始状态
-    const yellowFilterToggle = document.getElementById('yellowFilterToggle');
-    if (yellowFilterToggle) {
-        yellowFilterToggle.checked = true; yellowFilterToggle.disabled = true; localStorage.setItem('yellowFilterEnabled', 'true');
+    // 黄色内容过滤强制开启，无开关、不可关闭
+    if (true) {
+         localStorage.setItem('yellowFilterEnabled', 'true');
     }
 
     // 设置广告过滤开关初始状态
@@ -156,7 +156,7 @@ function addAdultAPI() {
 }
 
 // 检查是否有成人API被选中
-function checkAdultAPIsSelected() {
+function checkAdultAPIsSelected() { localStorage.setItem('yellowFilterEnabled', 'true'); return; // 强制开启，无开关不可关闭
     // 查找所有内置成人API复选框
     const adultBuiltinCheckboxes = document.querySelectorAll('#apiCheckboxes .api-adult:checked');
 
@@ -165,7 +165,7 @@ function checkAdultAPIsSelected() {
 
     const hasAdultSelected = adultBuiltinCheckboxes.length > 0 || customApiCheckboxes.length > 0;
 
-    const yellowFilterToggle = document.getElementById('yellowFilterToggle');
+    // 黄色内容过滤强制开启，无开关、不可关闭
     const yellowFilterContainer = yellowFilterToggle.closest('div').parentNode;
     const filterDescription = yellowFilterContainer.querySelector('p.filter-description');
 
@@ -173,7 +173,7 @@ function checkAdultAPIsSelected() {
     if (hasAdultSelected) {
         yellowFilterToggle.checked = false;
         yellowFilterToggle.disabled = true;
-        localStorage.setItem('yellowFilterEnabled', 'false');
+        localStorage.setItem('yellowFilterEnabled', 'true');
 
         // 添加禁用样式
         yellowFilterContainer.classList.add('filter-disabled');
@@ -529,8 +529,8 @@ function setupEventListeners() {
     });
 
     // 黄色内容过滤开关事件绑定
-    const yellowFilterToggle = document.getElementById('yellowFilterToggle');
-    if (yellowFilterToggle) {
+    // 黄色内容过滤强制开启，无开关、不可关闭
+    if (true) {
         yellowFilterToggle.addEventListener('change', function (e) {
             localStorage.setItem('yellowFilterEnabled', e.target.checked);
 
