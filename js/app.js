@@ -531,7 +531,7 @@ function setupEventListeners() {
     // 黄色内容过滤开关事件绑定
     // 黄色内容过滤强制开启，无开关、不可关闭
     if (true) {
-        yellowFilterToggle.addEventListener('change', function (e) {
+        void (function (e) {
             localStorage.setItem('yellowFilterEnabled', e.target.checked);
 
             // 控制黄色内容接口的显示状态
