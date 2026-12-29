@@ -41,3 +41,4 @@ body>.container header p{color:var(--cat-sub)!important;font-size:13px!important
 /* 页脚保留 by 宾仔大字 */
 .footer{margin-top:36px;padding-bottom:8px}
 .footer-content p{font-size:clamp(22px,4vw,34px)!important;font-weight:800;color:var(--cat-text)!important;letter-spacing:.04em}
+/* 顶部历史/设置已并入底部导航 */body>div.fixed.top-4{display:none!important}
