@@ -52,3 +52,6 @@ video{border-radius:0!important;background:#000}
 /* card title: text only, no outer frame (avoid double ring with card border) */
 #douban-results>div>div:last-child,#results>div>div:last-child,#historyList>div>div:last-child,.douban-card>div:last-child,.card-hover>div:last-child,.video-card>div:last-child,.result-card>div:last-child,.card>div:last-child,.douban-title,.card-title,#douban-results h3,#results h3,#historyList h3{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important}
 #douban-results div:has(>h3),#results div:has(>h3),#historyList div:has(>h3){background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important}
+/* top search: home and search buttons share the same ellipse size */
+#searchArea button[aria-label="返回首页"],#searchArea button[aria-label="搜索按钮"]{box-sizing:border-box!important;flex:0 0 5rem!important;width:5rem!important;height:3.5rem!important;margin:0!important;padding:0!important;border-radius:999px!important}
+@media(min-width:640px){#searchArea button[aria-label="返回首页"],#searchArea button[aria-label="搜索按钮"]{flex-basis:6rem!important;width:6rem!important}}
