@@ -48,3 +48,9 @@ body>.container header p{color:var(--cat-sub)!important;font-size:13px!important
 #historyPanel.show{transform:none!important}
 body>.container header,body>.container .footer{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 .cat-bottom-nav button{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+/* 设置/历史面板：全屏不透明覆盖，避免与首页内容重叠透出 */
+#settingsPanel,#historyPanel{position:fixed!important;inset:0!important;width:100dvw!important;max-width:none!important;height:100dvh!important;max-height:none!important;margin:0!important;background:#0a0d12!important;background-color:#0a0d12!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:55!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+#settingsPanel>div,#historyPanel>div{width:min(920px,100%);margin-inline:auto;box-sizing:border-box}
+/* 面板打开时隐藏首页内容并锁定背景滚动（底栏导航保留，可切换回首页） */
+body:has(#settingsPanel.show,#historyPanel.show){overflow:hidden!important}
+body:has(#settingsPanel.show,#historyPanel.show)>div.container,body:has(#settingsPanel.show,#historyPanel.show)>.footer{visibility:hidden!important;pointer-events:none!important}
