@@ -1,0 +1,43 @@
+/* CatTV 风格：深色简洁 / 顶部搜索 / 卡片海报墙 / 底部导航。纯覆盖层，不改搜索、排序与黄色过滤逻辑。 */
+:root{--cat-bg:#0a0d12;--cat-panel:#141922;--cat-panel2:#1b2230;--cat-line:#232c3d;--cat-text:#f2f5f9;--cat-sub:#8b96a8;--cat-accent:#f5c518}
+*{scrollbar-width:thin;scrollbar-color:#2c3648 transparent}
+html{background:var(--cat-bg)}
+body.page-bg{background:var(--cat-bg)!important;color:var(--cat-text);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+body.page-bg::before,body.page-bg::after{display:none!important}
+/* 顶部：紧凑标题 + 吸顶搜索 */
+body>.container{height:auto!important;min-height:100dvh;max-width:1280px;padding:14px 16px 28px!important}
+body>.container header{text-align:left!important;margin:2px 0 12px!important;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+body>.container header h1{font-size:30px!important;line-height:1.1;font-weight:800;letter-spacing:.02em}
+body>.container header p{color:var(--cat-sub)!important;font-size:13px!important;margin:0!important}
+#searchArea{flex:none!important;justify-content:flex-start!important;align-items:stretch!important;position:sticky;top:0;z-index:40;background:var(--cat-bg);padding:8px 0 10px}
+#searchArea>div{max-width:none!important;width:100%}
+#searchArea .search-bar,#searchArea form,#searchArea>div>div:first-child{border-radius:999px!important}
+#searchInput{background:var(--cat-panel)!important;border:1px solid var(--cat-line)!important;border-radius:999px!important;color:var(--cat-text)!important;box-shadow:none!important;backdrop-filter:none!important}
+#searchInput::placeholder{color:var(--cat-sub)}
+#searchInput:focus{border-color:var(--cat-accent)!important;outline:none;box-shadow:0 0 0 2px rgba(245,197,24,.25)!important}
+/* 海报墙 */
+#doubanArea{margin:18px 0 8px!important}
+#doubanArea h2{font-size:19px!important;font-weight:700}
+#douban-results,#results{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px!important}
+@media(min-width:640px){#douban-results,#results{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px!important}}
+@media(min-width:1024px){#douban-results,#results{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.card-hover,.douban-card{background:transparent!important;border:0!important;border-radius:12px!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important;content-visibility:auto;contain-intrinsic-size:auto 260px;transition:transform .15s ease!important}
+.card-hover:hover,.douban-card:hover{transform:translateY(-3px)!important;box-shadow:none!important}
+.card-hover>div{display:flex!important;flex-direction:column!important;height:auto!important}
+.search-card-img-container,.douban-card img{width:100%!important;aspect-ratio:2/3;height:auto!important;border-radius:12px;overflow:hidden;background:var(--cat-panel2)}
+.search-card-img-container img{width:100%!important;height:100%!important;object-fit:cover;transition:none!important}
+.card-hover img{transform:none!important}
+.card-hover h3,.douban-card h3{font-size:14px!important;font-weight:600;line-height:1.35;margin:8px 2px 2px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-hover .p-2{padding:0 2px!important}
+/* 流畅：去掉重模糊/大阴影/持续动画 */
+.glass,.glass-card,[class*="backdrop-blur"]{backdrop-filter:none!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 底部导航 */
+.cat-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:rgba(13,17,24,.97);border-top:1px solid var(--cat-line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.cat-bottom-nav button{flex:1;background:none;border:0;color:var(--cat-sub);font-size:12px;line-height:1.25;padding:5px 0 3px;cursor:pointer;border-radius:10px}
+.cat-bottom-nav button span{display:block;font-size:20px;line-height:1.15}
+.cat-bottom-nav button:active,.cat-bottom-nav button.is-active{color:var(--cat-accent)}
+@media(min-width:1024px){.cat-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:520px;border:1px solid var(--cat-line);border-bottom:0;border-radius:16px 16px 0 0}}
+/* 页脚保留 by 宾仔大字 */
+.footer{margin-top:36px;padding-bottom:8px}
+.footer-content p{font-size:clamp(22px,4vw,34px)!important;font-weight:800;color:var(--cat-text)!important;letter-spacing:.04em}
