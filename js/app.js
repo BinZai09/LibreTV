@@ -1,5 +1,5 @@
 // 全局变量
-let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["bfzy","ruyi","qiqi"]'); selectedAPIs = selectedAPIs.filter(k => (typeof API_SITES !== 'undefined' && API_SITES[k]) || String(k).startsWith('custom')); if (!selectedAPIs.length) { selectedAPIs = ['qiqi']; localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs)); }
+let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["bfzy","ruyi","qiqi"]'); selectedAPIs = selectedAPIs.filter(k => (typeof API_SITES !== 'undefined' && API_SITES[k] && !API_SITES[k].adult)); if (!selectedAPIs.length) { selectedAPIs = ['qiqi']; localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs)); }
 let customAPIs = JSON.parse(localStorage.getItem('customAPIs') || '[]'); // 存储自定义API列表
 
 // 添加当前播放的集数索引
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 设置黄色内容过滤器开关初始状态
     const yellowFilterToggle = document.getElementById('yellowFilterToggle');
     if (yellowFilterToggle) {
-        yellowFilterToggle.checked = localStorage.getItem('yellowFilterEnabled') === 'true';
+        yellowFilterToggle.checked = true; yellowFilterToggle.disabled = true; localStorage.setItem('yellowFilterEnabled', 'true');
     }
 
     // 设置广告过滤开关初始状态
@@ -657,9 +657,9 @@ async function search() {
         });
 
         // 对搜索结果进行排序：按名称优先，名称相同时按接口源排序
-        allResults.sort((a, b) => {
+        const adultBanned = ['伦理片','福利','里番','门事件','萝莉','制服诱惑','国产传媒','cosplay','黑丝','无码','有码','成人','情色','色情','黄色','三级片','限制级','艳情','风月','av片','激情片']; allResults = allResults.filter(item => { if (typeof API_SITES !== 'undefined' && API_SITES[item.source_code] && API_SITES[item.source_code].adult) return false; const cat = ((item.type_name || '') + ' ' + (item.vod_class || '')).toLowerCase(); return !adultBanned.some(k => cat.includes(k)); }); allResults.sort((a, b) => {
             // 首先按照视频名称排序
-            const nameCompare = (a.vod_name || '').localeCompare(b.vod_name || '');
+            const norm = s => (s || '').toString().toLowerCase().replace(/[\s\-_·:：,，.。!！?？'"()（）\[\]【】]/g, ''); const q = norm(query); const rank = n => { const name = norm(n); if (!q) return [3, 0, name.length]; if (name === q) return [0, 0, name.length]; if (name.startsWith(q)) return [1, 0, name.length]; const idx = name.indexOf(q); return idx >= 0 ? [2, idx, name.length] : [3, 0, name.length]; }; const ra = rank(a.vod_name), rb = rank(b.vod_name); for (let i = 0; i < 3; i++) { if (ra[i] !== rb[i]) return ra[i] - rb[i]; } const yearDiff = (parseInt(b.vod_year) || 0) - (parseInt(a.vod_year) || 0); if (yearDiff) return yearDiff; const nameCompare = (a.vod_name || '').localeCompare(b.vod_name || '', 'zh-CN');
             if (nameCompare !== 0) return nameCompare;
             
             // 如果名称相同，则按照来源排序
@@ -719,7 +719,7 @@ async function search() {
         }
 
         // 处理搜索结果过滤：如果启用了黄色内容过滤，则过滤掉分类含有敏感内容的项目
-        const yellowFilterEnabled = localStorage.getItem('yellowFilterEnabled') === 'true';
+        const yellowFilterEnabled = true; localStorage.setItem('yellowFilterEnabled', 'true');
         if (yellowFilterEnabled) {
             const banned = ['伦理片', '福利', '里番动漫', '门事件', '萝莉少女', '制服诱惑', '国产传媒', 'cosplay', '黑丝诱惑', '无码', '日本无码', '有码', '日本有码', 'SWAG', '网红主播', '色情片', '同性片', '福利视频', '福利片'];
             allResults = allResults.filter(item => {
