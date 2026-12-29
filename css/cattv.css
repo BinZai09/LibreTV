@@ -46,3 +46,5 @@ body>.container header p{color:var(--cat-sub)!important;font-size:13px!important
 #settingsPanel.show{transform:none!important}
 #historyPanel{transform:translateX(-105%)!important;transition:transform .25s ease!important}
 #historyPanel.show{transform:none!important}
+body>.container header,body>.container .footer{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.cat-bottom-nav button{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
