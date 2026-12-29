@@ -48,3 +48,7 @@ video{border-radius:0!important;background:#000}
 ::selection{background:rgba(124,108,255,.45)}
 @media(max-width:768px){:root{--space:12px;--radius:16px}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.search-box{margin:16px 12px!important}#searchInput{height:46px;padding-inline:14px!important}.search-button{height:46px;padding-inline:20px!important}#results,#douban-results{gap:12px!important}section{margin-block:20px}.player-container,#playerContainer{border-radius:16px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* card title: text only, no outer frame (avoid double ring with card border) */
+#douban-results>div>div:last-child,#results>div>div:last-child,#historyList>div>div:last-child,.douban-card>div:last-child,.card-hover>div:last-child,.video-card>div:last-child,.result-card>div:last-child,.card>div:last-child,.douban-title,.card-title,#douban-results h3,#results h3,#historyList h3{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important}
+#douban-results div:has(>h3),#results div:has(>h3),#historyList div:has(>h3){background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important}
