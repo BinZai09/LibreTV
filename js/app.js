@@ -61,6 +61,9 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(checkAdultAPIsSelected, 100);
 });
 
+// 修复：打开自定义API添加/编辑表单后滚动到可见区并聚焦，避免被底栏挡住
+(function(){document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[onclick*="showAddCustomApiForm"],[onclick*="editCustomApi"]');if(!t)return;setTimeout(function(){var f=document.getElementById('addCustomApiForm');if(f&&!f.classList.contains('hidden')){f.scrollIntoView({behavior:'smooth',block:'center'});var n=document.getElementById('customApiName');if(n)n.focus({preventScroll:true});}},50);},true);})();
+
 // 初始化API复选框
 function initAPICheckboxes() {
     const container = document.getElementById('apiCheckboxes');
