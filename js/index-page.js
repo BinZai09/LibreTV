@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (document.querySelector('link[href*="cattv.css"]')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'css/cattv.css?v=20261229cat';
+    link.href = 'css/cattv.css?v=20261229panel';
     document.head.appendChild(link);
     var nav = document.createElement('nav');
     nav.className = 'cat-bottom-nav';
