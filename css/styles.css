@@ -1050,3 +1050,21 @@ p,li,span,label{color:inherit}
 main p,main li{color:rgba(245,245,247,.84)!important}
 a{color:rgba(255,255,255,.92)}
 ::selection{background:rgba(255,255,255,.32);color:#fff}
+
+/* 轻量玻璃（流畅优先）：只给顶/底栏与弹窗保留小范围 backdrop blur；卡片/按钮/输入框改半透明渐变+边缘高光，不再逐个实时模糊；去掉全屏大模糊与背景 fixed，避免滚动重绘卡顿 */
+:root{--glass-blur:blur(10px) saturate(125%)}
+body,.page-bg{background-attachment:scroll!important}
+body::before,body::after{filter:none!important;opacity:.5!important}
+header,footer{-webkit-backdrop-filter:blur(10px) saturate(125%)!important;backdrop-filter:blur(10px) saturate(125%)!important}
+main>div,main>section,main .card,.result-card,.video-card,#results>div,#douban-results>div,button,input,select,textarea,a[class*="bg-gradient"],a[class*="bg-[#"],[class*="bg-[#111"],[class*="bg-[#1a"],[class*="bg-[#0"],[class*="bg-white/"],[class*="bg-black"],.bg-black,.bg-gray-900{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 18px rgba(0,0,0,.28)!important}
+#modal>div,.modal-content{-webkit-backdrop-filter:blur(12px) saturate(125%)!important;backdrop-filter:blur(12px) saturate(125%)!important}
+/* 减少动画：去掉悬停位移/缩放/滤镜，只保留颜色过渡 */
+.card-hover,.result-card,.video-card,#results>div,#douban-results>div,button,a{transition:background-color .15s ease,border-color .15s ease!important}
+.card-hover:hover,.result-card:hover,.video-card:hover,#results>div:hover,#douban-results>div:hover,button:hover{transform:none!important;filter:none!important}
+button:hover,a[class*="bg-gradient"]:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.3)!important}
+h1,h2,h3,h4{text-shadow:none!important}
+@media(max-width:768px){header,footer,#modal>div,.modal-content{-webkit-backdrop-filter:blur(6px) saturate(120%)!important;backdrop-filter:blur(6px) saturate(120%)!important}}
+@media(prefers-reduced-motion:reduce){.card-hover,.result-card,.video-card,button,a{transition:none!important}}
+/* by 宾仔：做大、醒目 */
+.by-binzai{font-size:1.4rem!important;font-weight:800!important;letter-spacing:.1em!important;color:#fff!important;margin-top:.8rem!important;text-shadow:0 2px 16px rgba(255,255,255,.45)}
+footer .by-binzai,footer .by-binzai span{color:#fff!important}
