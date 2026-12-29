@@ -54,3 +54,8 @@ body>.container header,body>.container .footer{background:none!important;border:
 /* 面板打开时隐藏首页内容并锁定背景滚动（底栏导航保留，可切换回首页） */
 body:has(#settingsPanel.show,#historyPanel.show){overflow:hidden!important}
 body:has(#settingsPanel.show,#historyPanel.show)>div.container,body:has(#settingsPanel.show,#historyPanel.show)>.footer{visibility:hidden!important;pointer-events:none!important}
+
+/* 修复：设置/历史面板高于底部导航，打开时隐藏底栏，避免挡住自定义API添加表单 */
+#settingsPanel,#historyPanel{z-index:80!important}
+body:has(#settingsPanel.show,#historyPanel.show) .cat-bottom-nav{display:none!important}
+#settingsPanel.show,#historyPanel.show{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
