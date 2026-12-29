@@ -1,5 +1,5 @@
 // 全局变量
-let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["qiqi"]'); selectedAPIs = selectedAPIs.filter(k => (typeof API_SITES !== 'undefined' && API_SITES[k]) || String(k).startsWith('custom')); if (!selectedAPIs.length) { selectedAPIs = ['qiqi']; localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs)); }
+let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["bfzy","ruyi","qiqi"]'); selectedAPIs = selectedAPIs.filter(k => (typeof API_SITES !== 'undefined' && API_SITES[k]) || String(k).startsWith('custom')); if (!selectedAPIs.length) { selectedAPIs = ['qiqi']; localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs)); }
 let customAPIs = JSON.parse(localStorage.getItem('customAPIs') || '[]'); // 存储自定义API列表
 
 // 添加当前播放的集数索引
@@ -26,9 +26,9 @@ document.addEventListener('DOMContentLoaded', function () {
     renderSearchHistory();
 
     // 设置默认API选择（如果是第一次加载）
-    if (!localStorage.getItem('hasInitializedDefaults')) {
+    if (!localStorage.getItem('hasInitializedDefaultsV2')) {
         // 默认选中资源
-        selectedAPIs = ["qiqi"];
+        selectedAPIs = ["bfzy","ruyi","qiqi"];
         localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
 
         // 默认选中过滤开关
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.setItem('doubanEnabled', 'true');
 
         // 标记已初始化默认值
-        localStorage.setItem('hasInitializedDefaults', 'true');
+        localStorage.setItem('hasInitializedDefaultsV2', 'true');
     }
 
     // 设置黄色内容过滤器开关初始状态
@@ -1303,7 +1303,7 @@ async function exportConfig() {
         'yellowFilterEnabled',
         'adFilteringEnabled',
         'doubanEnabled',
-        'hasInitializedDefaults'
+        'hasInitializedDefaultsV2'
     ];
 
     // 导出设置项
