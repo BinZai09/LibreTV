@@ -1,5 +1,5 @@
 // 全局变量
-let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["qiqi"]'); // 默认选中资源 selectedAPIs = selectedAPIs.filter(k => (typeof API_SITES !== 'undefined' && API_SITES[k]) || String(k).startsWith('custom')); if (!selectedAPIs.length) { selectedAPIs = ['qiqi']; localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs)); }
+let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["qiqi"]'); selectedAPIs = selectedAPIs.filter(k => (typeof API_SITES !== 'undefined' && API_SITES[k]) || String(k).startsWith('custom')); if (!selectedAPIs.length) { selectedAPIs = ['qiqi']; localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs)); }
 let customAPIs = JSON.parse(localStorage.getItem('customAPIs') || '[]'); // 存储自定义API列表
 
 // 添加当前播放的集数索引
