@@ -144,11 +144,11 @@
       var el = document.getElementById(id); if (el) el.style.display = 'none';
     });
     try { history.replaceState(null, '', '#anime'); } catch (e) {}
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var dr=document.getElementById('douban-results'); if(dr&&dr.parentElement)dr.parentElement.style.display='none'; section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (!grid.children.length) load(state.cat, true);
   }
   function hideAnime() {
-    if (section) section.style.display = 'none';
+    if (section) section.style.display = 'none'; var dr2=document.getElementById('douban-results'); if(dr2&&dr2.parentElement)dr2.parentElement.style.display=''; ['doubanArea','continueWatching'].forEach(function(id){var el=document.getElementById(id); if(el)el.style.display='';});
     if (location.hash === '#anime') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   }
   function init() {
@@ -183,7 +183,7 @@
       '<div class="anime-status" id="animeStatus"></div>' +
       '<div class="anime-grid" id="animeGrid"></div>' +
       '<button type="button" class="anime-more" id="animeMore">加载更多</button>';
-    var douban = document.getElementById('doubanArea');
+    var douban = document.getElementById('continueWatching');
     if (douban && douban.parentNode) douban.parentNode.insertBefore(section, douban);
     else document.body.appendChild(section);
     grid = section.querySelector('#animeGrid');
