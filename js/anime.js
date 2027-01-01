@@ -139,23 +139,23 @@
     }).then(function () { state.loading = false; moreBtn.disabled = false; });
   }
   function showAnime() {
-    section.style.display = '';
+    section.style.display = ''; document.body.classList.add('anime-on');
     ['resultsArea'].forEach(function (id) {
       var el = document.getElementById(id); if (el) el.style.display = 'none';
     });
     try { history.replaceState(null, '', '#anime'); } catch (e) {}
-    var dr=document.getElementById('douban-results'); if(dr&&dr.parentElement){var ch=dr.parentElement.children; for(var i=0;i<ch.length;i++){if(ch[i]!==section&&i!==0)ch[i].style.display='none';}} var tb=document.getElementById('animeTabBtn'); if(tb){tb.classList.add('anime-tab-active'); var sib=tb.parentElement?tb.parentElement.children:[]; for(var k=0;k<sib.length;k++){if(sib[k]!==tb)sib[k].classList.remove('bg-white','text-black');}} section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var dr=document.getElementById('douban-results'); if(dr&&dr.parentElement){var ch=dr.parentElement.children; for(var i=0;i<ch.length;i++){if(ch[i]!==section&&i!==0)ch[i].style.display='none';}} var tb=document.getElementById('animeTabBtn'); if(tb){tb.classList.add('anime-tab-active'); var sib=tb.parentElement?tb.parentElement.children:[]; for(var k=0;k<sib.length;k++){if(sib[k]!==tb)sib[k].classList.remove('bg-pink-600','text-white');}} section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (!grid.children.length) load(state.cat, true);
   }
   function hideAnime() {
-    if (section) section.style.display = 'none'; var dr2=document.getElementById('douban-results'); if(dr2&&dr2.parentElement){var ch2=dr2.parentElement.children; for(var j=0;j<ch2.length;j++){if(ch2[j]!==section)ch2[j].style.display='';}} var tb2=document.getElementById('animeTabBtn'); if(tb2)tb2.classList.remove('anime-tab-active');
+    if (section) section.style.display = 'none'; document.body.classList.remove('anime-on'); var dr2=document.getElementById('douban-results'); if(dr2&&dr2.parentElement){var ch2=dr2.parentElement.children; for(var j=0;j<ch2.length;j++){if(ch2[j]!==section)ch2[j].style.display='';}} var tb2=document.getElementById('animeTabBtn'); if(tb2)tb2.classList.remove('anime-tab-active');
     if (location.hash === '#anime') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   }
   function init() {
     if (document.getElementById('animeArea')) return;
     var style = document.createElement('style');
     style.textContent =
-      '#animeArea{width:100%;padding:.25rem 0 2rem}.anime-tab-active{background:#fff!important;color:#000!important}' +
+      '#animeArea{width:100%;padding:.25rem 0 2rem}.anime-tab-active{background:#db2777!important;color:#fff!important}body.anime-on #douban-results,body.anime-on #douban-tags{display:none!important}' +
       '.anime-head{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:.5rem 0 1rem}' +
       '.anime-head h2{font-size:1.25rem;font-weight:700;margin:0}' +
       '.anime-tabs{display:flex;gap:.5rem;flex-wrap:wrap}' +
