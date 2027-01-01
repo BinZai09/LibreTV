@@ -235,7 +235,7 @@
           });
           wrap.appendChild(b);
         });
-      }); wrap.appendChild(b); }); }).catch(function (err) { box.innerHTML = ''; showMsg(err.message || corsMsg()); });
+      }).catch(function (err) { box.innerHTML = ''; showMsg(err.message || corsMsg()); });
   }
 
   function play(itemId, title) {
