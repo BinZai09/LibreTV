@@ -140,22 +140,22 @@
   }
   function showAnime() {
     section.style.display = '';
-    ['doubanArea', 'resultsArea', 'continueWatching'].forEach(function (id) {
+    ['resultsArea'].forEach(function (id) {
       var el = document.getElementById(id); if (el) el.style.display = 'none';
     });
     try { history.replaceState(null, '', '#anime'); } catch (e) {}
-    var dr=document.getElementById('douban-results'); if(dr&&dr.parentElement)dr.parentElement.style.display='none'; section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var dr=document.getElementById('douban-results'); if(dr&&dr.parentElement){var ch=dr.parentElement.children; for(var i=0;i<ch.length;i++){if(ch[i]!==section&&i!==0)ch[i].style.display='none';}} var tb=document.getElementById('animeTabBtn'); if(tb){tb.classList.add('anime-tab-active'); var sib=tb.parentElement?tb.parentElement.children:[]; for(var k=0;k<sib.length;k++){if(sib[k]!==tb)sib[k].classList.remove('bg-white','text-black');}} section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (!grid.children.length) load(state.cat, true);
   }
   function hideAnime() {
-    if (section) section.style.display = 'none'; var dr2=document.getElementById('douban-results'); if(dr2&&dr2.parentElement)dr2.parentElement.style.display=''; ['doubanArea','continueWatching'].forEach(function(id){var el=document.getElementById(id); if(el)el.style.display='';});
+    if (section) section.style.display = 'none'; var dr2=document.getElementById('douban-results'); if(dr2&&dr2.parentElement){var ch2=dr2.parentElement.children; for(var j=0;j<ch2.length;j++){if(ch2[j]!==section)ch2[j].style.display='';}} var tb2=document.getElementById('animeTabBtn'); if(tb2)tb2.classList.remove('anime-tab-active');
     if (location.hash === '#anime') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   }
   function init() {
     if (document.getElementById('animeArea')) return;
     var style = document.createElement('style');
     style.textContent =
-      '#animeArea{max-width:80rem;margin:0 auto;padding:0 1rem 2rem}' +
+      '#animeArea{width:100%;padding:.25rem 0 2rem}.anime-tab-active{background:#fff!important;color:#000!important}' +
       '.anime-head{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:.5rem 0 1rem}' +
       '.anime-head h2{font-size:1.25rem;font-weight:700;margin:0}' +
       '.anime-tabs{display:flex;gap:.5rem;flex-wrap:wrap}' +
@@ -179,12 +179,12 @@
     section.id = 'animeArea';
     section.style.display = 'none';
     section.innerHTML =
-      '<div class="anime-head"><h2>动漫</h2><div class="anime-tabs" id="animeTabs"></div></div>' +
+      '<div class="anime-head"><div class="anime-tabs" id="animeTabs"></div></div>' +
       '<div class="anime-status" id="animeStatus"></div>' +
       '<div class="anime-grid" id="animeGrid"></div>' +
       '<button type="button" class="anime-more" id="animeMore">加载更多</button>';
-    var douban = document.getElementById('continueWatching');
-    if (douban && douban.parentNode) douban.parentNode.insertBefore(section, douban);
+    var drEl = document.getElementById('douban-results'); var douban = drEl ? drEl.parentElement : null;
+    if (douban && douban.children.length) douban.insertBefore(section, douban.children[1] || null);
     else document.body.appendChild(section);
     grid = section.querySelector('#animeGrid');
     statusEl = section.querySelector('#animeStatus');
@@ -197,11 +197,11 @@
     var homeBtn = null;
     var btns = document.querySelectorAll('button, a');
     for (var i = 0; i < btns.length; i++) {
-      if ((btns[i].textContent || '').trim() === '首页') { homeBtn = btns[i]; break; }
+      if ((btns[i].textContent || '').trim() === '电视剧') { homeBtn = btns[i]; break; }
     }
     var nav = document.createElement('button');
     nav.type = 'button';
-    nav.id = 'animeNavBtn';
+    nav.id = 'animeTabBtn';
     nav.textContent = '动漫';
     if (homeBtn) {
       nav.className = homeBtn.className;
@@ -210,7 +210,7 @@
     } else {
       var input = document.getElementById('searchInput');
       nav.className = 'anime-tab';
-      if (input && input.parentNode) input.parentNode.insertBefore(nav, input);
+      if (section) section.insertBefore(nav, section.firstChild);
       else document.body.insertBefore(nav, document.body.firstChild);
     }
     nav.addEventListener('click', showAnime);
@@ -219,9 +219,9 @@
     // 点首页/搜索时收起动漫区，恢复原有流程（继续观看/豆瓣/结果由原逻辑控制）
     document.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target.closest('button, a') : null;
-      if (!t || t.id === 'animeNavBtn' || section.contains(t)) return;
+      if (!t || t.id === 'animeTabBtn' || section.contains(t)) return;
       var txt = (t.textContent || '').trim();
-      if (txt === '首页' || txt === '搜索' || t.id === 'searchButton') hideAnime();
+      if (txt === '电视剧' || txt === '搜索' || t.id === 'searchButton') hideAnime();
     }, true);
 
     if (location.hash === '#anime') showAnime();
