@@ -34,6 +34,18 @@ footer,.bottom-nav,.mobile-bottom-nav,.mobile-nav{background:rgba(13,17,27,.96)!
 button{border-radius:12px;transition:transform .16s,filter .16s,background-color .16s,border-color .16s}
 button:active,.search-button:active{transform:scale(.98)}
 input,select,textarea{background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--text)!important;border-radius:12px!important}
+
+/* detail modal: scrollable, episodes first on mobile */
+#modal{height:100dvh!important;max-height:100dvh!important;padding:12px!important;box-sizing:border-box!important;align-items:center!important}
+#modal>div{max-height:92dvh!important;width:min(96vw,42rem)!important;padding:18px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;box-sizing:border-box!important}
+#modalTitle{flex:0 0 auto!important;font-size:22px!important;margin-bottom:12px!important;padding-right:36px!important}
+#modalContent{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;overscroll-behavior:contain!important;padding-bottom:8px!important}
+#modalContent>.modal-detail-info{order:2!important;margin-top:16px!important}
+#modalContent>*{order:1;flex-shrink:0}
+.detail-desc-content{display:-webkit-box!important;-webkit-line-clamp:4!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.detail-value{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+#episodesGrid{max-height:none!important;overflow:visible!important}
+@media(max-width:640px){#modal{padding:8px!important;align-items:flex-end!important}#modal>div{max-height:94dvh!important;padding:14px!important;border-radius:18px 18px 0 0!important}}
 input:focus,select:focus,textarea:focus{outline:0;border-color:rgba(124,108,255,.75)!important;box-shadow:0 0 0 3px rgba(124,108,255,.18)!important}
 /* panels & modals */
 .history-panel,#settingsPanel,.settings-panel,[id$="Modal"]>div,.modal-content{background:#121827!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:0 24px 60px rgba(0,0,0,.55)!important}
