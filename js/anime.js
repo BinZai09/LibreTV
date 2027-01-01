@@ -221,7 +221,7 @@
       var t = e.target.closest ? e.target.closest('button, a') : null;
       if (!t || t.id === 'animeTabBtn' || section.contains(t)) return;
       var txt = (t.textContent || '').trim();
-      if (txt === '电视剧' || txt === '搜索' || t.id === 'searchButton') hideAnime();
+      if (txt === '首页' || txt === '搜索' || txt === '电影' || txt === '电视剧' || t.id === 'searchButton') hideAnime();
     }, true);
 
     if (location.hash === '#anime') showAnime();
