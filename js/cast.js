@@ -107,7 +107,7 @@
 
   function addButton() {
     if (document.getElementById('castButton')) return true;
-    var anchor = document.getElementById('nextEpisode') || document.getElementById('prevEpisode');
+    var anchor = document.getElementById('nextEpisode') || Array.prototype.find.call(document.querySelectorAll('button'), function (b) { return (b.textContent || '').indexOf('下一集') !== -1; });
     if (!anchor || !anchor.parentNode) return false;
     var btn = document.createElement('button');
     btn.id = 'castButton';
@@ -117,7 +117,7 @@
     btn.setAttribute('aria-label', '投屏');
     btn.style.cssText = 'min-height:48px;min-width:96px;padding:12px 20px;margin-left:8px;background:#0284c7;color:#fff;border:0;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;touch-action:manipulation;flex:none;';
     btn.addEventListener('click', cast);
-    anchor.parentNode.insertBefore(btn, anchor.nextSibling);
+    btn.style.width = '100%'; btn.style.margin = '10px 0 0'; (anchor.parentNode.parentNode || anchor.parentNode).insertBefore(btn, anchor.parentNode.nextSibling);
     return true;
   }
 
