@@ -121,11 +121,11 @@
     return true;
   }
 
-  if (!addButton()) {
+  addButton(); if (true) { // 播放器重绘控制区后自动补回按钮
     document.addEventListener('DOMContentLoaded', addButton);
     var tries = 0;
     var timer = setInterval(function () {
-      if (addButton() || ++tries > 20) clearInterval(timer);
+      if (addButton() || ++tries > 100000) clearInterval(timer);
     }, 500);
   }
 })();
