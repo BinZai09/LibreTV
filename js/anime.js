@@ -54,7 +54,7 @@
     var target = apiBase(src) + '?ac=detail&t=' + typeId + '&pg=' + page;
     var proxy = (typeof PROXY_URL !== 'undefined' ? PROXY_URL : '/proxy/') + encodeURIComponent(target);
     if (window.ProxyAuth && ProxyAuth.addAuthToProxyUrl) {
-      try { proxy = ProxyAuth.addAuthToProxyUrl(proxy); } catch (e) {}
+      return Promise.resolve(ProxyAuth.addAuthToProxyUrl(proxy)).then(function (u) { return fetchJson(u); }).catch(function () { return fetchJson(target); });
     }
     return fetchJson(proxy).catch(function () { return fetchJson(target); });
   }
